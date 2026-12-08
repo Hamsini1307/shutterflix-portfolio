@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #140d0a;
+    color: #d9c3b0;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #140d0a;
+    color: #d9c3b0;
+    font-family: "Inter", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible,
+  [role="slider"]:focus-visible {
+    outline: 2px solid #d71920;
+    outline-offset: 3px;
+  }
+
+  /* Keep vertical reels centered vertically instead of native horizontal fullscreen */
+  video.reel-video-player::-webkit-media-controls-fullscreen-button {
+    display: none !important;
+  }
+}
+
+/* Brushed metallic beige heading gradient matching the Shutterflix logo */
+.text-metallic {
+  background: linear-gradient(180deg, #f2e4d6 0%, #d9c3b0 54%, #b9a08a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@layer components {
+  /* Dark glass card surface with 1px beige border & subtle red hover glow */
+  .glass-card {
+    background: linear-gradient(
+      145deg,
+      rgba(34, 22, 17, 0.92) 0%,
+      rgba(20, 13, 10, 0.96) 100%
+    );
+    border: 1px solid rgba(217, 195, 176, 0.12);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(217, 195, 176, 0.06);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.28s ease,
+      box-shadow 0.28s ease;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(215, 25, 32, 0.45);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6),
+      0 0 32px rgba(215, 25, 32, 0.18);
+  }
+
+  /* Red pill button with glow on hover */
+  .btn-red-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background-color: #d71920;
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 4px 20px rgba(215, 25, 32, 0.32);
+    transition: transform 0.25s ease, background-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .btn-red-pill:hover {
+    background-color: #c2141b;
+    transform: translateY(-1px);
+    box-shadow: 0 0 32px rgba(215, 25, 32, 0.65);
+  }
+}
+
+/* Subtle cinema film-strip perforation background texture */
+.film-strip-pattern {
+  background-image: linear-gradient(
+      to right,
+      rgba(217, 195, 176, 0.04) 1px,
+      transparent 1px
+    ),
+    radial-gradient(rgba(217, 195, 176, 0.06) 1px, transparent 1px);
+  background-size: 120px 100%, 24px 24px;
+}
+
+/* Subtle horizontal scrollbar hiding for Netflix-style browse rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #140d0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a231c;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d71920;
+}
+
+/* Warm, slightly desaturated cinema color grade for Arjun's photos */
+.photo-grade-warm {
+  filter: sepia(0.22) saturate(0.76) contrast(1.09) brightness(0.9);
+}
+
+/* Dark brown & red duotone treatment for Photo 2 */
+.photo-duotone-wrap {
+  position: relative;
+  overflow: hidden;
+  background-color: #140d0a;
+}
+.photo-duotone-img {
+  filter: grayscale(1) contrast(1.22) brightness(0.84) sepia(0.32);
+}
+
+/* Lightweight static film texture (zero GPU animation overhead) */
+.film-grain {
+  background-image: radial-gradient(rgba(217, 195, 176, 0.12) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+/* Scanline / cinema monitor texture */
+.cinema-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.16) 3px,
+    rgba(0, 0, 0, 0.16) 4px
+  );
+}
